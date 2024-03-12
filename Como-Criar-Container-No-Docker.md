@@ -77,7 +77,9 @@ Se você olhar dentre os arquivos deste projeto, verá que temos um arquivo cham
 
 Vamos dar uma analisada nesse arquivo linha a linha, peguei o postgres como exemplo dessa vez:
 
-![código docker-compose.png](https://github.com/DRodrigues17/guia-rapido-de-docker/assets/91800053/29e6921b-4b80-460b-bfd1-18cea5f899c4)
+![código docker-compose.png](https://github.com/DRodrigues17/guia-rapido-de-docker/assets/91800053/eba69dd7-3eaa-4823-9860-7865b1e6a7f8)
+
+
 Na linha 1, vemos a palavre "version" seguida do número 3,1 em aspas simples, isso se deve ao fato de que
 os arquivos yaml são organizados pela identação, logo precisamos especificar a versão para podermos identar e a configuração 
 funcionar corretamente.
@@ -89,9 +91,9 @@ Na linha 4 observamos a palavra db, que nada mais seria que o nome do serviço (
 bem entendermos, mas preferi seguir a documentação e deixar como db mesmo. 
 
 Da linha 5 para baixo observamos o que eu estava falando, sendo justamente a possibilidade configurar cada coisa do 
-container, nesse caso, na linha 5 estamos dizendo a imagem que queremos.
+container, nesse caso, na linha 5 estamos dizendo a imagem que queremos e a versão, podemos pegar sempre a mais recente ou uma versão especifica, desde que ela exista no [dockerhub](https://hub.docker.com/).
 
-Na linha 6 estamos dizendo que queremos que o container reinicie toda vez que ligarmos a maquina , uma alternativa pra ele seria pormos unless-stopped para que ele só execute quando abrirmos um terminal e mandarmos ele executar.
+Na linha 6 estamos dizendo que queremos que o container para que ele pare que ele reinicie sempre que iniciarmos o docker, porém pare de apenas quando mandarmos ele parar toda vez que ligarmos a maquina, uma alternativa pra ele seria pormos always e ele independente de mandarmos parar vai sempre reiniciar quando iniciarmos o docker.
 
 Na parte de enviroment, estamos definindo o user, a senha e o banco do container, para que na hora da conexão não seja qualquer um que consiga conectar. Nesse caso, você pode fazer o teste, abra um debeaver da vida e tente conectar na porta 5432 sem essas configurações.
 
