@@ -38,6 +38,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 ```console
 docker build -t drodrigues17/guia-rapido-docker:1.0.0 .
 ```
+![image](https://github.com/DRodrigues17/guia-rapido-de-docker/assets/91800053/447b993c-ea86-4f64-8db2-034436518a92)
 
 ### explicando o comando acima:
 - o trecho `docker build` serve para indicar ao docker que quero gerar uma imagem
@@ -46,15 +47,35 @@ docker build -t drodrigues17/guia-rapido-docker:1.0.0 .
 - o trecho `/guia-rapido-docker` é para indicar o nome da imagem, nesse caso deixei o nome do projeto mesmo
 - o trecho `:1.0.0` server para especificar a versão da imagem
 -o . no final do comando é pra indicar que o dockerfile está na mesma pasta em que o terminal está aberto
-## Registrando essa imagem no dockerhub
 
-A titulo de curiosidade, para subir minhas imagens no dockerhub. 
+## Como subi minha imagem para o dockerhub?
 
 executei `docker login` no terminal para logar no docker usando minhas credenciais já registradas no [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
-após isso executei o seguinte comando para subir as imagens que queria, no caso executei uma vez para subir o producer e outra para o consumer:
+após isso executei o seguinte comando para subir a imagem que acabamos de criar:
 ```console
 docker push drodrigues17/guia-rapido-docker:1.0.0
 
 ```
-agora elas estão disponíveis na minha [página no dockerhub](https://hub.docker.com/u/drodrigues17)
+![image](https://github.com/DRodrigues17/guia-rapido-de-docker/assets/91800053/a1a8ff37-b1b4-434c-a5f3-60c91bdd0688)
+
+Agora essa imagem está disponível na minha [página no dockerhub](https://hub.docker.com/r/drodrigues17/guia-rapido-docker)
+
+A partir daí podemos baixar a imagem, seguindo o que foi falado em outros tópicos. executando o container abaixo para puxar a imagem e após isso usar o outro comando mais abaixo para criar um container a partir da imagem que puxamos
+
+```console
+ docker pull drodrigues17/guia-rapido-docker:1.0.0
+```
+![image](https://github.com/DRodrigues17/guia-rapido-de-docker/assets/91800053/0566d99c-decc-45ab-923a-eaabcb875df7)
+
+
+```console
+docker run --name teste-minha-image -d  drodrigues17/guia-rapido-docker:1.0.0
+```
+
+![image](https://github.com/DRodrigues17/guia-rapido-de-docker/assets/91800053/ddad0d82-b2d8-4479-bed3-11e841f26db4)
+
+
+## Atualizando minha imagem
+
+Como o projeto na hora que criei tinha apenas uma conexão com o postgre, a imagem que acabei de criar não fazia nada, e era dada apenas como um projeto spring boot rodando, mas sem nenhum endpoint ou ou ação sendo feita, por isso atualizei ele para o código que está na branch [atualizando endpoint]() e adicionei a partir desse código vamos gerar uma nova imagem, também adicionaremos a tag latest.
