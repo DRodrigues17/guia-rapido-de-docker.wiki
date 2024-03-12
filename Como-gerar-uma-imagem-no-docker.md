@@ -78,4 +78,4 @@ docker run --name teste-minha-image -d  drodrigues17/guia-rapido-docker:1.0.0
 
 ## Atualizando minha imagem
 
-Como o projeto na hora que criei tinha apenas uma conexão com o postgre, a imagem que acabei de criar não fazia nada, e era dada apenas como um projeto spring boot rodando, mas sem nenhum endpoint ou ou ação sendo feita, por isso atualizei ele para o código que está na branch [atualizando endpoint]() e adicionei a partir desse código vamos gerar uma nova imagem, também adicionaremos a tag latest.
+Como o projeto na hora que criei tinha apenas uma conexão com o postgre, a imagem que acabei de criar não fazia nada, e era dada apenas como um projeto spring boot rodando, mas sem nenhum endpoint ou ou ação sendo feita, por isso atualizei ele para o código que está na branch [adicionando endpoint](https://github.com/DRodrigues17/guia-rapido-de-docker/tree/adicionando-endpoint) e adicionei a partir desse código vamos gerar uma nova imagem, também adicionaremos a tag latest.
