@@ -1,5 +1,3 @@
-# O que é Docker?
-
 Docker é uma ferramenta que nos permite containerizar e executar imagens de 
 ferramentas e aplicações em ambientes isolados, os containers.
 
