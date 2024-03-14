@@ -80,6 +80,8 @@ docker run --name teste-minha-image -d  drodrigues17/guia-rapido-docker:1.0.0
 
 Como o projeto na hora que criei tinha apenas uma conexão com o postgre, a imagem que acabei de criar não fazia nada, e era dada apenas como um projeto spring boot rodando, mas sem nenhum endpoint ou ou ação sendo feita, por isso atualizei ele para o código que está na branch [adicionando endpoint](https://github.com/DRodrigues17/guia-rapido-de-docker/tree/adicionando-endpoint) e criei uma nova versão da imagem a partir desse código.
 
+**ps :** o código da primeira versão está presente na branch [primeira-versao-da-imagem](https://github.com/DRodrigues17/guia-rapido-de-docker/tree/primeira-versão-da-imagem)
+
 
 ![image](https://github.com/DRodrigues17/guia-rapido-de-docker/assets/91800053/69d85d2b-1aeb-457d-aac4-ddeeecaf3ea9)
 
