@@ -80,6 +80,9 @@ docker run --name teste-minha-image -d  drodrigues17/guia-rapido-docker:1.0.0
 
 Como o projeto na hora que criei tinha apenas uma conexão com o postgre, a imagem que acabei de criar não fazia nada, e era dada apenas como um projeto spring boot rodando, mas sem nenhum endpoint ou ou ação sendo feita, por isso atualizei ele para o código que está na branch [adicionando endpoint](https://github.com/DRodrigues17/guia-rapido-de-docker/tree/adicionando-endpoint) e adicionei a partir desse código vamos gerar uma nova imagem, também adicionaremos a tag latest.
 
+```console 
+docker tag drodrigues17/guia-rapido-docker:1.0.1 drodrigues17/guia-rapido-docker:latest
+```
 
 
 após isso, executei o docker-compose do projeto, porém com algumas alterações. Nessa versão, adicionei um serviço para puxar a imagem que criamos e adicionei tanto o postgres quanto nossa imagem à mesma rede, para que eles consigam se comunicar.
