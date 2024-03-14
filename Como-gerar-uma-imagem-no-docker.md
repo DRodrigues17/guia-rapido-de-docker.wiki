@@ -79,3 +79,44 @@ docker run --name teste-minha-image -d  drodrigues17/guia-rapido-docker:1.0.0
 ## Atualizando minha imagem
 
 Como o projeto na hora que criei tinha apenas uma conexão com o postgre, a imagem que acabei de criar não fazia nada, e era dada apenas como um projeto spring boot rodando, mas sem nenhum endpoint ou ou ação sendo feita, por isso atualizei ele para o código que está na branch [adicionando endpoint](https://github.com/DRodrigues17/guia-rapido-de-docker/tree/adicionando-endpoint) e adicionei a partir desse código vamos gerar uma nova imagem, também adicionaremos a tag latest.
+
+
+
+após isso, executei o docker-compose do projeto, porém com algumas alterações. Nessa versão, adicionei um serviço para puxar a imagem que criamos e adicionei tanto o postgres quanto nossa imagem à mesma rede, para que eles consigam se comunicar.
+
+
+
+```yaml
+version: '3.1'
+
+services:
+  db:
+    image: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: db-postgres
+      POSTGRES_PASSWORD: 5432
+    ports:
+      - "5432:5432"
+    networks:
+      - guia-docker  
+    volumes:
+        - "~/data/postgre:/var/lib/postgresql/data"
+  minha-imagem:
+    image: drodrigues17/guia-rapido-docker:1.0.1
+    restart: unless-stopped
+    networks:
+      - guia-docker
+    ports:
+      - "8017:8017"  
+    depends_on:
+      - db  
+    environment:
+      SENHA_POSTGRE: 5432
+      URL_POSTGRE: jdbc:postgresql://db:5432/db-postgres
+      USUARIO_POSTGRE: postgres
+networks:
+  guia-docker:
+    driver: bridge
+```
